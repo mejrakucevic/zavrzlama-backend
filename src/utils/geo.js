@@ -1,4 +1,5 @@
-// Geometrija na sferi: udaljenost i smer između dve tačke na Zemlji.
+// Geometrija na sferi: udaljenost i smer između dve tačke na Zemlji
+// (u igri Pogodi državu: između središta dve države).
 // Zemlja je (približno) lopta, pa Pitagorina teorema na lat/lon koordinatama daje pogrešne
 // rezultate, naročito na severu, gde su meridijani bliži jedan drugom.
 

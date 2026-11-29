@@ -38,7 +38,6 @@ function toPublicGame(game) {
     status: game.status,
     score: game.score,
     answer: isFinished ? game.answer : undefined,
-    capital: isFinished ? findCountry(game.answer)?.capital : undefined,
   }
 }
 
@@ -55,10 +54,10 @@ async function findOrCreateGame(userId, date) {
 }
 
 // GET /api/games/pogodi-drzavu/countries: imena (za predloge pri kucanju),
-// ISO kodovi i koordinate glavnih gradova (za mapu). Ništa od ovoga ne otkriva rešenje.
+// ISO kodovi i središta država (za mapu). Ništa od ovoga ne otkriva rešenje.
 export function getCountries(_req, res) {
   res.json({
-    countries: COUNTRIES.map(({ name, iso, capital, lat, lon }) => ({ name, iso, capital, lat, lon })),
+    countries: COUNTRIES.map(({ name, iso, lat, lon }) => ({ name, iso, lat, lon })),
   })
 }
 
@@ -84,7 +83,7 @@ export async function submitGuess(req, res) {
     input,
   )
   if (index === -1) {
-    return res.status(400).json({ message: `„${input}“ nije evropska država sa spiska.` })
+    return res.status(400).json({ message: `„${input}“ nije država sa spiska.` })
   }
 
   const guessed = COUNTRIES[index]
