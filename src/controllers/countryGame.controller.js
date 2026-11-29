@@ -54,9 +54,12 @@ async function findOrCreateGame(userId, date) {
   }
 }
 
-// GET /api/games/pogodi-drzavu/countries: imena za predloge pri kucanju
+// GET /api/games/pogodi-drzavu/countries: imena (za predloge pri kucanju),
+// ISO kodovi i koordinate glavnih gradova (za mapu). Ništa od ovoga ne otkriva rešenje.
 export function getCountries(_req, res) {
-  res.json({ countries: COUNTRIES.map((country) => country.name) })
+  res.json({
+    countries: COUNTRIES.map(({ name, iso, capital, lat, lon }) => ({ name, iso, capital, lat, lon })),
+  })
 }
 
 // GET /api/games/pogodi-drzavu/today
