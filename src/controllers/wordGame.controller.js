@@ -4,6 +4,7 @@ import Word from '../models/Word.js'
 import WordGame from '../models/WordGame.js'
 import { getDailyWord } from '../utils/dailyWord.js'
 import { getTodayKey } from '../utils/dates.js'
+import { isDictionaryWord } from '../utils/dictionary.js'
 import { evaluateGuess } from '../utils/evaluateGuess.js'
 
 const WORD_LENGTH = 5
@@ -64,7 +65,8 @@ export async function checkGuess(req, res) {
     return res.status(400).json({ message: `Reč mora imati ${WORD_LENGTH} slova srpske latinice.` })
   }
 
-  const exists = await Word.exists({ text: guess })
+  // Reč je dozvoljena ako je u našoj listi ILI u velikom rečniku (~5.700 reči od 5 slova)
+  const exists = isDictionaryWord(guess) || (await Word.exists({ text: guess }))
   if (!exists) {
     return res.status(400).json({ message: 'Ova reč nije u rečniku.' })
   }
