@@ -1,6 +1,7 @@
 import cookieParser from 'cookie-parser'
 import express from 'express'
 import authRoutes from './routes/auth.routes.js'
+import countryGameRoutes from './routes/countryGame.routes.js'
 import leaderboardRoutes from './routes/leaderboard.routes.js'
 import longestWordRoutes from './routes/longestWord.routes.js'
 import redjeRoutes from './routes/redje.routes.js'
@@ -26,6 +27,7 @@ app.use('/api/games/word', wordGameRoutes)
 app.use('/api/games/redje', redjeRoutes)
 app.use('/api/games/ciljni-broj', targetGameRoutes)
 app.use('/api/games/najduza-rec', longestWordRoutes)
+app.use('/api/games/pogodi-drzavu', countryGameRoutes)
 app.use('/api/leaderboard', leaderboardRoutes)
 
 // Nijedna ruta se nije poklopila
